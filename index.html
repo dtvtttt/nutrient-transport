@@ -1,0 +1,319 @@
+<!doctype html><html lang="vi" translate="no"><meta name="google" content="notranslate"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Biology | Nutrient transport • Vận chuyển chất dinh dưỡng</title>
+<style>
+*{box-sizing:border-box}body{background:#061628;color:#effaff;margin:0;font:15px Arial}main{max-width:1180px;margin:auto;padding:8px}header,nav,footer,#options,.group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}header{padding:3px 4px 10px;border-bottom:1px solid #284159}img{width:46px}strong{color:#68efd4}h1{font-size:20px;margin:0 auto 0 10px}small{display:block;font-size:.86em;color:#bfd7eb;font-weight:400;margin-top:3px}button,select{cursor:pointer;background:#153149;color:white;border:1px solid #315571;border-radius:8px;font:600 14px Arial;padding:8px 11px}button:hover{border-color:#67f8dc}button.on,#play{color:#062634;background:#68efd4}button.on small{color:#0c4547}#options{justify-content:space-between;margin:8px 0}nav{align-items:stretch}nav button{flex:1;padding:6px 3px}canvas{width:100%;display:block;cursor:pointer}#note{margin:6px 0 9px;padding:10px 16px;background:#103049;border-left:4px solid #60e8cd;border-radius:8px;font-size:16px;line-height:1.35}#note small{font-size:15px;color:#c3dcec}footer{padding:4px 0;justify-content:center}input{flex:1;min-width:95px;accent-color:#68efd4}#time{font-variant-numeric:tabular-nums}#note b{color:#75f1d6}.group{gap:4px}
+@media(max-width:940px){button,select{font-size:13px;padding:6px}h1{font-size:17px}#options{justify-content:center}#note,#note small{font-size:14px}}
+main{max-width:1280px}button:focus-visible,select:focus-visible{outline:3px solid #ffdb77}#views{margin-right:8px}
+button.on small,#play small{color:#063d38}
+#panes{display:grid;grid-template-columns:45fr 73fr;gap:9px}
+#panes canvas{background:#0c263b;border-radius:14px;min-width:0}
+#options{margin:7px 0}#settings{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:7px 0}
+label{background:#112e44;border-radius:9px;font-size:14px;font-weight:bold;display:block;padding:8px 14px}
+output{float:right;color:#ffdf90}label input{width:100%;margin:8px 0 0}
+#legend{color:#bed9e9;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 25px;justify-content:center;padding:6px}
+#note{min-height:74px;margin:4px 0;display:grid;align-content:center}
+#time{white-space:nowrap}footer{gap:8px}#tabs{gap:5px}#tabs button{padding:6px 3px}#tabs small{font-size:13px}
+#full{font-size:20px;padding:5px 10px}#more,#info{display:none}
+#key{color:#a9c6d5;text-align:center;font-size:13px;margin:6px}
+.show main{height:100vh;height:100dvh;max-width:none;display:flex;flex-direction:column;gap:5px;padding:5px 1%}
+.show main>*{flex-shrink:0}
+.show #panes{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
+.show #panes canvas{height:100%;width:100%;object-fit:contain;min-height:0}
+.show #key,.show:not(.params) #settings,.show:not(.info) #note{display:none}
+.show #more,.show #info{display:block}
+.show header{padding:0 0 4px}.show #options,.show #settings,.show #note{margin:0}
+.show #note{min-height:0}.show #legend{padding:2px}
+.show #options button,.show #tabs button{padding:5px 8px}
+.show #tabs button{font-size:15px}.show #tabs small{font-size:14px}
+.show #tabs{order:1}.show footer{order:2}
+.show #options{justify-content:flex-start}.show #level{margin-left:auto}
+.show #options small{display:inline;margin-left:6px}
+.show #options small:before{content:"/  "}
+.show #heading small{display:inline;margin-left:9px}
+.show #heading{font-size:18px}
+.show img{width:39px}
+@media(max-width:1050px),(max-height:570px){
+button,select,.show #options button,.show #tabs button{font-size:13px;padding:5px 7px}
+#views{margin:0}header strong{display:none}
+.show #options small,.show #heading small{display:none}
+#legend{font-size:12px;gap:5px 12px}
+.show #tabs small{font-size:12px}
+}
+@media(max-width:820px){
+#options{justify-content:center}#settings{gap:4px}label{font-size:12px;padding:7px}#legend{font-size:12px}
+header{justify-content:center}#heading{width:100%;order:5;text-align:center;margin:0;font-size:16px}#heading small{display:inline;margin-left:6px}
+.show #heading{display:none}.show header{justify-content:space-between}.show #level{margin-left:0}
+.show #options{justify-content:center}
+#tabs button,.show #tabs button,#tabs small,.show #tabs small{font-size:11px;padding:3px 1px}
+#note,#note small{font-size:13px}#options button, .show #options button,header button{font-size:12px;padding:5px}
+}
+@media(max-width:640px){
+main{padding:4px}#panes{grid-template-columns:1fr}#plant{max-height:340px;object-fit:contain}
+#tabs button{flex-basis:29%}#seek{order:7;flex-basis:100%}
+#settings{grid-template-columns:repeat(2,minmax(0,1fr))}label:last-child{grid-column:1/-1}label input{min-width:0}
+#logo{width:29px}.group{gap:3px}#options{gap:4px}button,select,header button,#options button,.show #options button{font-size:11px;padding:5px 4px}
+.show #panes{grid-template-rows:minmax(0,1fr) minmax(0,1.05fr)}.show #legend{font-size:10px;gap:2px 8px}
+.show #tabs button{flex-basis:18%}.show #tabs small{display:none}
+.show #note,.show #note small{font-size:12px;padding:4px}
+.show #settings{grid-template-columns:repeat(3,minmax(0,1fr))}.show label:last-child{grid-column:auto}
+.show label{font-size:11px;padding:4px}.show label output{float:none;display:block}
+footer{gap:4px}#time{font-size:12px}
+}
+@media(max-height:470px){
+.show img{width:26px}.show #heading,.show #tabs small,.show #views small,.show #legend{display:none}
+.show #tabs button{font-size:11px}.show main{gap:2px}.show header{justify-content:space-between}
+.show #options button,.show button,.show select{padding:3px;font-size:11px}
+.show #note,.show #note small{font-size:12px;padding:4px}
+}
+#settings,#more{display:none!important}#level{margin-left:auto}#info{margin-left:5px}#panes{grid-template-columns:45fr 73fr}@media(max-width:640px){#panes{grid-template-columns:1fr}.show #tabs button{flex-basis:29%}}</style>
+<main><header><img id="logo" alt="DTV"><strong>Biology</strong><h1 id="heading"></h1><div class="group" id="views"></div><div class="group" id="langs"></div></header>
+<section id="options"><div id="paths" class="group"></div><div id="level" class="group"></div><button id="more"></button><button id="info"></button></section>
+<div id="settings"></div><canvas id="cv" hidden style="display:none" width="2360" height="960"></canvas>
+<div id="panes"><canvas id="plant" width="900" height="960"></canvas><canvas id="detail" width="1460" height="960"></canvas></div>
+<div id="legend"></div><nav id="tabs"></nav><div id="note"></div>
+<footer><button id="play"></button><button id="reset">↺</button><input id="seek" type="range" min="0" max="50" step=".01"><span id="time"></span><select id="speed"></select><button id="full">⛶</button></footer>
+<div id="key"></div></main>
+<script>
+const emblem=new Image();emblem.src='data:image/webp;base64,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';
+const c=cv.getContext('2d'),old='#84caff',fresh='#55ecc7',rna='#ffc35f',ink='#061628',white='#f3f9ff',soft='#c2d7e8',colors={A:'#63e6ae',T:'#ff8e9d',G:'#ffd05d',C:'#76bfff',U:'#dfadff'},comp={A:'T',T:'A',G:'C',C:'G'};
+let t=0,last=null,running=true;
+function text(s,x,y,n,color=white,align='center',w=700){c.fillStyle=color;c.textAlign=align;c.font=w+' '+n+'px Liberation Sans, Arial';c.fillText(s,x,y)}
+function bar(x,y,u,z,col,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,z);c.stroke()}
+function box(x,y,w,h,col,r=9){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+const blue='#449ffd',red='#ff6579',O='#67f8dc',C='#ffce65',pi=Math.PI;
+function oval(x,y,a,b,col,edge,w=2,angle=0){c.beginPath();c.ellipse(x,y,a,b,angle,0,pi*2);c.fillStyle=col;c.fill();if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke()}}
+function vec(x,y,u,z,col,w=4){let a=Math.atan2(z-y,u-x);bar(x,y,u,z,col,w);for(let q of [-.58,.58])bar(u,z,u-12*Math.cos(a+q),z-12*Math.sin(a+q),col,w)}
+function curve(s){let a=Math.max(0,Math.min(1,s));return a*a*(3-2*a)}
+
+const $=id=>document.getElementById(id);
+$('logo').src=emblem.src;
+function pair(s){let [a,b]=s.split('|');return !b||b===a?[a]:lang?[lang===1?a:b]:[a,b]}
+function html(s){let [a,b]=pair(s);return a+(b?'<small>'+b+'</small>':'')}
+function one(s){return pair(s).join(' / ')}
+function lab(s,x,y,n=19,col=white,w=390){
+ let ls=pair(s);ls.forEach((q,i)=>{let size=i?n-2:n;c.font='bold '+size+'px Arial';size=Math.min(size,size*w/Math.max(1,c.measureText(q).width));text(q,x,y+(i?1.08*n:0),size,i?soft:col)})
+}
+function dot(x,y,r,col){oval(x,y,r,r,col)}
+function shape(d,a,b,w=3){let p=new Path2D(d);if(a){c.fillStyle=a;c.fill(p)}if(b){c.strokeStyle=b;c.lineWidth=w;c.stroke(p)}}
+function travel(path,f){f=Math.max(0,Math.min(.99999,f))*(path.length-1);let i=Math.floor(f),q=f-i;return path[i].map((x,j)=>x+(path[i+1][j]-x)*q)}
+function pipe(path,col,w){c.beginPath();path.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function stream(path,v,col,n=4,r=6){for(let i=0;i<n;i++){let [x,y]=travel(path,(i/n+v)%1);dot(x,y,r,col)}}
+function group(id,labels,index,handle,stack=false){
+ let el=$(id);el.replaceChildren();labels.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML=stack?html(s):one(s);b.className=i===index?'on':'';b.onclick=()=>handle(i);el.append(b)})
+}
+let lang=0,level=0,food=0,step=-1,show=location.hash==='#present',env=[80,90,75],panel='',flow=0,loop=0;
+c.scale(2,2);c.lineCap=c.lineJoin='round';
+const bg='#0c263b',water='#59d9ff',gold='#ffcc64',vap='#c5b3ff',rose='#ff96ae',sage='#9ce6a8';
+const A='#ffc651',P='#ff91ab',L='#87c5ff',M='#72eed0',cols=[A,P,L];
+const stages=['Villus|Lông ruột','Two routes|Hai con đường','Heart & lungs|Tim và phổi','Capillary|Mao mạch mô','Muscle cell|Tế bào cơ'];
+const notes=[
+['Glucose and amino acids enter blood capillaries in the villus. Most long-chain fats enter lymph in tiny particles.|Glucose và amino acid vào mao mạch máu của lông ruột. Phần lớn lipid chuỗi dài vào bạch huyết dưới dạng các hạt nhỏ.',
+'Intestinal cells package triglycerides into chylomicrons. These particles enter the central lacteal.|Tế bào biểu mô ruột đóng gói triglyceride thành chylomicron. Các hạt này đi vào mao mạch bạch huyết trung tâm.'],
+['Blood from the intestine goes to the liver first. Lymph joins venous blood near the neck. Both routes lead to the right side of the heart.|Máu từ ruột về gan trước. Bạch huyết đổ vào máu tĩnh mạch ở gần cổ. Cả hai đường đều dẫn về nửa phải tim.',
+'The liver uses, stores or releases nutrients. Chylomicrons reach venous blood via the thoracic duct without first passing through the liver.|Gan sử dụng, dự trữ hoặc giải phóng chất dinh dưỡng. Chylomicron theo ống ngực vào máu tĩnh mạch mà chưa đi qua gan.'],
+['The right heart pumps blood to the lungs. Blood returns to the left heart and is pumped through arteries to the tissues.|Nửa phải tim bơm máu đến phổi. Máu trở về nửa trái tim rồi được bơm theo động mạch đến các mô.',
+'Nutrients travel in plasma through the pulmonary circulation. Blood takes up oxygen in the lungs before entering the left atrium.|Các chất dinh dưỡng theo huyết tương qua vòng tuần hoàn phổi. Máu nhận oxygen ở phổi trước khi vào tâm nhĩ trái.'],
+['Glucose and amino acids move into tissue fluid. An enzyme releases fatty acids from fats carried in the blood.|Glucose và amino acid đi vào dịch mô. Enzyme giúp giải phóng fatty acid từ chất béo được vận chuyển trong máu.',
+'Lipoprotein lipase on the capillary lining breaks down triglycerides in chylomicrons. The remnants stay in blood and later reach the liver.|Lipoprotein lipase ở mặt trong mao mạch phân giải triglyceride trong chylomicron. Phần hạt còn lại theo máu về gan.'],
+['Muscle cells can use glucose and fatty acids for energy. They use amino acids to build proteins.|Tế bào cơ có thể sử dụng glucose và fatty acid để tạo năng lượng cho hoạt động của cơ. Amino acid là nguyên liệu tổng hợp protein.',
+'Muscle can oxidize glucose and fatty acids to make ATP or store glucose as glycogen. Ribosomes assemble amino acids into proteins.|Tế bào cơ có thể oxy hóa glucose và fatty acid để tạo ATP hoặc dự trữ glucose dưới dạng glycogen. Ribosome nối các amino acid thành protein.']
+];
+const vein='#729cff',artery='#f77683';
+function label(s,x,y,w=140,col=white,n=17){lab(s,x,y,n,col,w)}
+function tag(s,x,y,w,col=white,n=17){box(x-w/2,y-20,w,lang?30:48,'#071c30',10);label(s,x,y,w-8,col,n)}
+function marker(i,x,y,r=7,free=false){
+ dot(x,y,r+2,'#071a31')
+ if(!i){dot(x,y,r,A);dot(x-2,y-2,r*.3,'#fff3ac')}
+ if(i===1)box(x-r,y-r,2*r,2*r,P,3)
+ if(i===2&&free){dot(x-5,y,3.6,L);pipe([[x-3,y],[x,y-4],[x+4,y+2],[x+8,y-2]],L,3)}
+ if(i===2&&!free){oval(x,y,r,r,'#17517b',L,2);for(let j=0;j<3;j++)dot(x+Math.sin(j*2.094)*r*.5,y+Math.cos(j*2.094)*r*.5,r*.27,L)}
+}
+function tube(p,col,w=16){
+ pipe(p,'#051a29',w+4);pipe(p,col,w);pipe(p,'#0b203567',w-5)
+}
+function on(i){return !food||food===i+1}
+function run(p,ids,speed=.14,n=6,r=6){
+ ids=ids.filter(on);if(!ids.length)return;
+ for(let j=0;j<n;j++)marker(ids[j%ids.length],...travel(p,(t*speed+j/n)%1),r)
+ let a=travel(p,.46),b=travel(p,.53);vec(...a,...b,white,2)
+}
+function liver(x,y,z){
+ c.save();c.translate(x,y);c.scale(z,z)
+ shape('M-56 23 Q-70 -24 -23 -34 Q19 -41 67 -16 Q48 5 14 7 Q-21 13 -43 31 Q-54 37 -56 23Z','#b94e49','#ffa78a',2)
+ shape('M9 -30 Q-3 -11 12 5',null,'#7a383a',3);c.restore()
+}
+function lungs(x,y,z){
+ c.save();c.translate(x,y);c.scale(z,z)
+ let h=1+.035*Math.sin(t*3);c.scale(h,h)
+ for(let d of [-1,1]){c.save();c.scale(d,1);shape('M9 -31 Q37 -60 64 2 Q82 45 57 42 L16 30 Q3 27 9 -31','#cc6f86','#ffb1ae',2);pipe([[0,-45],[0,-17],[36,6],[44,24]],'#f7c9b3',6);bar(31,4,48,-5,'#f7c9b3',4);c.restore()}
+ c.restore()
+}
+function heart(x,y,z){
+ c.save();c.translate(x,y);let h=z*(1+.055*Math.sin(t*7));c.scale(h,h)
+ shape('M0 45 Q-66 2 -40 -30 Q-21 -50 0 -25 Z','#476ab8','#b0d1ff',2)
+ shape('M0 45 Q66 2 40 -30 Q21 -50 0 -25 Z','#bf4058','#ffb7ae',2);c.restore()
+}
+function gut(x,y){
+ c.save();c.translate(x,y)
+ shape('M-67 33 V-21 Q-69 -38 -45 -38 H45 Q67 -38 67 -20 V30',null,'#c26b67',17)
+ let d='M-40 39 Q-60 18 -39 16 H35 Q54 15 37 2 H-35 Q-55 -15 -31 -15 H43'
+ shape(d,null,'#fba786',13);shape(d,null,'#ffce9c',4);c.restore()
+}
+function muscle(x,y){
+ c.save();c.translate(x,y);c.rotate(-.38)
+ for(let j=-2;j<3;j++){bar(-45,j*11,45,j*11,'#bd5261',10);for(let a=-4;a<=4;a++)bar(a*10,j*11-3,a*10,j*11+3,'#ff9891',2)}
+ c.restore()
+}
+function overview(k){
+ label('Nutrient routes|Đường đi của chất dinh dưỡng',225,24,408,M,19)
+ let paths=[[[116,364],[116,314],[116,268]],[[119,248],[136,197],[184,183]],[[176,375],[223,329],[228,302],[226,240],[290,165],[290,119]],[[290,119],[281,141],[229,147],[181,165]],[[184,172],[143,151],[146,107],[169,91]],[[230,92],[240,127],[223,183]],[[233,190],[353,205],[353,285],[350,363]]]
+ let h=[[130,380,68],[119,258,63],[204,146,92],[350,346,51],[349,375,60]][k]
+ oval(...h,'#f6d85b0e','#ffcd67',2)
+ paths.forEach((p,i)=>{c.save();c.globalAlpha=(i<2&&food===3||[2,3].includes(i)&&food&&food!==3)?.2:1;tube(p,[rose,vein,M,vein,vein,artery,artery][i],15);c.restore()})
+ gut(115,374);liver(111,252,.85);lungs(194,93,.65);heart(204,188,.74);muscle(348,367)
+ paths.forEach((p,i)=>run(p,i<2?[0,1]:i<4?[2]:[0,1,2],.14,i===2?7:i===6?6:3,5))
+ label('Lungs|Phổi',74,81,118);label('Heart|Tim',74,165,100)
+ label('Liver|Gan',48,295,92);label('Small intestine|Ruột non',115,443,204)
+ label('Muscle|Cơ',346,443,145)
+ label('Vein|Tĩnh mạch',370,102,128,vein)
+ tag('Thoracic duct|Ống ngực',303,256,137,M,15);bar(241,257,225,260,M,1.5)
+}
+function routeMap(){
+ let p=[[81,207],[81,156],[352,156],[520,156],[652,239]],q=[[81,265],[81,318],[352,318],[520,318],[652,239]]
+ tube(p,rose,24);tube(p.slice(2),vein,24);tube(q,M,24);tube(q.slice(3),vein,24)
+ gut(77,234);liver(350,145,1);heart(654,237,1.14)
+ run(p,[0,1],.13,10,8);run(q,[2],.13,9,9)
+ label('Blood route|Đường máu',365,29,500,rose,21)
+ label('Portal vein|Tĩnh mạch cửa',191,92,173)
+ label('Liver|Gan',354,82,125)
+ label('Hepatic vein|Tĩnh mạch gan',514,92,180)
+ label('Right heart|Tim phải',636,311,155)
+ label('Small intestine|Ruột non',85,387,155)
+ label('Thoracic duct|Ống ngực',307,374,186,M)
+ label('Vein|Tĩnh mạch',521,374,145,vein)
+ label('Lymphatic route|Đường bạch huyết',365,438,455,M,20)
+}
+function pulmonary(){
+ lungs(366,137,1.56);heart(365,337,1.72)
+ let paths=[[[40,295],[148,295],[302,310],[325,357]],[[325,357],[199,248],[206,160],[273,145]],[[461,145],[524,161],[535,244],[400,309],[401,361]],[[401,361],[543,364],[690,364]]]
+ paths.forEach((p,i)=>{tube(p,i<2?vein:artery,25);run(p,[0,1,2],.22,6,7)})
+ label('Pulmonary circulation|Vòng tuần hoàn phổi',366,29,550,M,20)
+ label('To lungs|Đến phổi',101,162,163,vein)
+ label('From lungs|Từ phổi',626,162,173,artery)
+ label('From veins|Từ tĩnh mạch',109,257,181)
+ label('To tissues|Đến các mô',621,316,170)
+ label('Right heart|Tim phải',255,437,170,vein,19);label('Left heart|Tim trái',476,437,170,artery,19)
+}
+function entry(){
+ label('From the small intestine|Từ ruột non',365,30,540,M,20)
+ for(let j=0;j<12;j++){
+ let x=30+j*56;box(x,113,54,107,'#ffbf90',12);box(x+3,115,48,101,'#db8d74',10);oval(x+14,193,9,16,'#a55765')
+ for(let a=6;a<53;a+=8)bar(x+a,101,x+a,118,'#ffd796',4)
+ }
+ for(let i=0;i<2;i++){let x=i?470:30,w=i?230:421,col=i?M:rose
+ box(x,281,w,104,col,25);box(x+4,285,w-8,96,i?'#155f57':'#893d53',22)
+ label(i?'Lacteal|Mao mạch bạch huyết':'Blood capillary|Mao mạch máu',x+w/2,351,w-20,white)
+ label(i?'To thoracic duct|Đến ống ngực':'To liver|Đến gan',x+w/2,426,w-20,col,19)}
+ for(let i=0;i<3;i++){
+ let x=[125,348,580][i];label(['Glucose','Amino acids|Amino acid','Long-chain fats|Lipid chuỗi dài'][i],x,71,211,cols[i])
+ if(!on(i))continue;
+ let p=[[x,102],[x,177],[x,246],[x,311],[x+67,311]]
+ c.save();c.setLineDash([5,6]);pipe(p,'#072236',3);c.restore()
+ for(let j=0;j<6;j++){let u=(t*.16+j/6)%1;marker(i,...travel(p,u),8,i===2&&u<.3)}
+ vec(x,225,x,267,white,3)}
+}
+function tissue(k){
+ label('Muscle capillary|Mao mạch ở cơ',365,28,500,rose,20)
+ box(17,63,696,108,'#f38b89',21);box(19,72,692,90,'#7a3047',18)
+ for(let j=0;j<12;j++)oval(38+((j/12+t*.16)%1)*650,95+9*Math.sin(j),19,9,'#c63952','#ee8591',1.7,j*.72)
+ label('Tissue fluid|Dịch mô',79,214,120,soft,15)
+ box(18,283,694,182,'#90c6db',40);box(23,289,684,171,'#174056',35)
+ label('Muscle cell|Tế bào cơ',90,309,116,white,16)
+ for(let i=0;i<3;i++){
+ let x=[185,354,534][i],col=cols[i]
+ c.save();c.globalAlpha=on(i)?1:.2;
+ let p=[[x-107,130],[x,130],[x,197],[x,267],[x,334]]
+ c.setLineDash([4,6]);pipe(p,col,2);c.setLineDash([])
+ for(let j=0;j<5;j++){
+ let u=(j/5+t*.22)%1
+ marker(i,...travel(p,u),8,i===2&&u>.36)
+ }
+ vec(x,254,x,283,col,3)
+ if(i===2){
+ oval(x,156,17,8,M);label('Lipase',586,154,77,M,15)
+ let r=[[x,132],[616,132],[674,132]];for(let j=0;j<2;j++)marker(2,...travel(r,(t*.88+j*.5)%1),5)
+ vec(647,132,685,132,white,2)
+ }
+ tag(['Glucose','Amino acids|Amino acid','Fatty acids|Fatty acid'][i],x,222,142,col,16)
+ if(i===1){for(let j=0;j<8;j++){let z=295+j*17,h=364+Math.sin(j*.94)*8;if(j)bar(z-17,364+Math.sin((j-1)*.94)*8,z,h,P,4);box(z-6,h-6,12,12,P,4)}}
+ else{oval(x,365,47,20,'#b5594c','#ffc37e',2);shape('M'+(x-36)+' 366 q6 -23 12 0 t12 0 t12 0 t12 0 t12 0 t12 0',null,'#ffd383',3)}
+ label(i===1?'Protein synthesis|Tổng hợp protein':'Energy • ATP|Năng lượng • ATP',x,414,167,col,16)
+ c.restore()
+ }
+ if(k===4)box(172,473,386,3,M)
+}
+function cell(){
+ label('Inside a muscle cell|Bên trong tế bào cơ',365,31,580,M,21)
+ box(15,75,700,384,'#74c2ca',53);box(20,80,690,374,'#123950',49)
+ for(let i=0;i<3;i++){
+ let x=144+220*i,col=cols[i]
+ c.save();c.globalAlpha=on(i)?1:.19
+ label(['Glucose','Amino acids|Amino acid','Fatty acids|Fatty acid'][i],x,120,185,col,19)
+ vec(x,169,x,230,soft,3)
+ for(let j=0;j<3;j++)marker(i,x,163+((t*.6+j/3)%1)*55,7,true)
+ if(i===1){
+ oval(x,261,52,27,'#9675c5','#ddb5fa',3);oval(x,284,45,15,'#67508b')
+ let prev=[x,293];for(let j=0;j<14;j++){
+ let u=j/14,xx=x+Math.sin(u*10+t*2)*24*Math.min(1,u*4),yy=294+u*76;bar(...prev,xx,yy,P,4);prev=[xx,yy];box(xx-6,yy-6,12,12,P,3)
+ }
+ label('Protein chain|Chuỗi protein',x,400,194,P,18)
+ }else{
+ oval(x,269,85,34,'#b5594c','#ffc37e',3)
+ shape('M'+(x-70)+' 269 q10 -39 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0',null,'#ffd383',4)
+ for(let j=0;j<3;j++){
+ let u=(t*.47+j/3)%1;dot(x+(j-1)*43,314+u*46,15,'#e8bd53');text('ATP',x+(j-1)*43,318+u*46,11,ink)
+ }
+ label('Energy for work|Năng lượng cho cơ',x,400,190,col,18)
+ }
+ c.restore()
+ }
+}
+function render(){
+ let k=Math.min(4,Math.floor(t/10))
+ box(0,0,1180,480,bg,0);overview(k)
+ c.save();c.translate(450,0);if(k===0)entry();else if(k===1)routeMap();else if(k===2)pulmonary();else if(k===3)tissue(k);else cell();c.restore()
+ $('plant').getContext('2d').drawImage(cv,0,0,900,960,0,0,900,960);
+ $('detail').getContext('2d').drawImage(cv,900,0,1460,960,0,0,1460,960);
+ if(step!==k){step=k;Array.from($('tabs').children).forEach((b,i)=>b.classList.toggle('on',i===k));$('note').innerHTML='<div>'+html(notes[k][level])+'</div>'}
+ $('seek').value=t;$('time').textContent=Math.floor(t)+' / 50 s'
+}
+function panels(){
+ document.body.classList.toggle('show',show);
+ for(let [id,p] of [['more','params'],['info','info']]){document.body.classList.toggle(p,panel===p);$(id).classList.toggle('on',panel===p);$(id).setAttribute('aria-expanded',panel===p)}
+}
+function summary(){
+ $('key').innerHTML=html('The diagrams trace selected nutrients to muscle. Flow and timing are illustrative.|Sơ đồ theo dõi một phần chất dinh dưỡng đến cơ. Thời gian và tốc độ dòng chảy chỉ để minh họa.');
+ $('legend').innerHTML=[['● ','Glucose',A],['■ ','Amino acids|Amino acid',P],['◉ ','Chylomicron',L],['━ ','Portal vein|Tĩnh mạch cửa',rose],['━ ','To right heart and lungs|Đến tim phải và phổi',vein],['━ ','Lymph|Bạch huyết',M]].map(([a,b,col])=>'<span style="color:'+col+'">'+a+one(b)+'</span>').join('')
+}
+function ui(){
+ $('heading').innerHTML=html('Nutrient transport|Vận chuyển chất dinh dưỡng');
+ group('langs',['EN · VI','EN','VI'],lang,i=>{lang=i;ui()});
+ group('views',['Study|Học tập','Presentation|Trình chiếu'],+show,i=>{show=!!i;ui();scrollTo(0,0)},true);
+ group('level',['Basic|THCS','Advanced|THPT'],level,i=>{level=i;ui()},true);
+ group('paths',['Compare|So sánh','Glucose','Amino acid','Lipid'],food,i=>{food=i;ui()},true);
+ group('tabs',stages,step,i=>{t=i*10;render()},true);
+ for(let [id,name] of Object.entries({more:'Conditions|Điều kiện',info:'Explain|Giải thích',speed:'Speed|Tốc độ',reset:'Restart|Xem lại',full:'Fullscreen|Toàn màn hình',seek:'Stage time|Thời gian',plant:'Overview|Sơ đồ chung',detail:'Close-up|Phóng to'})){
+ $(id).title=one(name);$(id).setAttribute('aria-label',one(name));if(['more','info'].includes(id))$(id).innerHTML=html(name)}
+ summary();panels();step=-1;playLabel();render()
+}
+function playLabel(){$('play').textContent=one(running?'Pause|Dừng':'Play|Phát')}
+$('play').onclick=$('plant').onclick=$('detail').onclick=()=>{running=!running;playLabel()};
+$('seek').oninput=e=>{t=+e.target.value;running=false;playLabel();render()};
+$('reset').onclick=()=>{t=loop=flow=0;running=true;render();playLabel()};
+$('more').onclick=()=>{panel=panel==='params'?'':'params';panels()};
+$('info').onclick=()=>{panel=panel==='info'?'':'info';panels()};
+document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==='p'){show=!show;ui();scrollTo(0,0)}if(e.key==='Escape'){panel='';panels()}});
+for(let i=1;i<=8;i++)$('speed').add(new Option(i/4+'×',i/4));$('speed').value=1;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{show=true;ui();$('full').textContent='F11'});
+function tick(now){if(running&&!document.hidden){let dt=Math.min(.1,(now-(last??now))/1000)*Number($('speed').value);t=(t+dt)%50;render()}last=now;requestAnimationFrame(tick)}
+ui();requestAnimationFrame(tick)
+</script></html>
